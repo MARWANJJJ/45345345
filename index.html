@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disha_fit - نظام اللياقة البدنية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-tertiary: #2a2a2a;
+            --gold: #d4af37;
+            --gold-light: #f4cf5c;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: var(--dark-secondary) !important;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold) !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-size: 1.1rem;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .admin-link {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark-bg) !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .admin-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark-secondary) 0%, var(--dark-bg) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .warmup-section {
+            padding: 80px 0;
+            background: var(--dark-bg);
+        }
+
+        .warmup-video-container {
+            background: var(--dark-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .warmup-video-container h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .ppl-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .ppl-card {
+            background: linear-gradient(135deg, var(--dark-secondary) 0%, var(--dark-tertiary) 100%);
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ppl-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .ppl-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold);
+        }
+
+        .ppl-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .ppl-card h3 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .ppl-card .emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .ppl-card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .ppl-card-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .ppl-card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .detail-page {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .detail-page.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: var(--gold);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .training-card h3 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .training-card h4 {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .training-card p, .training-card ul {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .training-card ul {
+            padding-right: 1.5rem;
+        }
+
+        .training-card li {
+            margin-bottom: 0.8rem;
+        }
+
+        .exercise-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: var(--dark-tertiary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .exercise-table th {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--dark-bg);
+            padding: 1rem;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .exercise-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .exercise-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .exercise-table tr:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .video-section {
+            padding: 80px 0;
+            background: var(--dark-secondary);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .video-item {
+            background: var(--dark-tertiary);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .video-item iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+
+        .video-item-title {
+            padding: 1rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .ppl-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ppl-card h3 {
+                font-size: 1.5rem;
+            }
+
+
+
+            .training-card {
+                padding: 1.5rem;
+            }
+
+            .training-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .admin-link {
+                margin-top: 1rem;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Disha_fit</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1>مرحباً بك في Disha_fit</h1>
+                <p>اكتشف نظام التدريب الأمثل لبناء العضلات وتحقيق أهدافك. نقدم لك نظام Push Pull Legs الشهير عالمياً</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 40px 0;">
+        <!-- Warm-up Section -->
+        <section class="warmup-section" id="mainPage">
+            <div class="container">
+                <h2 class="section-title">🔥 تسخين قبل التمرين</h2>
+                <div class="warmup-video-container">
+                    <h3>كيفية التسخين الصحيح</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        التسخين ضروري جداً قبل أي تمرين لتحضير جسمك وعضلاتك وتجنب الإصابات. إليك خطوات التسخين الصحيح:
+                    </p>
+                    
+                    <h4 style="color: var(--gold-light); margin-top: 1.5rem; margin-bottom: 1rem;">1️⃣ تسخين القلب (5-10 دقائق)</h4>
+                    <p style="color: var(--text-secondary);">
+                        ابدأ بتمرين خفيف لزيادة معدل ضربات القلب مثل الركض الخفيف أو استخدام الدراجة الثابتة أو القفز على الحبل. هذا يزيد من تدفق الدم ويسخن جسمك من الداخل.
+                    </p>
+                    
+                    <h4 style="color: var(--gold-light); margin-top: 1.5rem; margin-bottom: 1rem;">2️⃣ تمارين الإطالة الديناميكية (5 دقائق)</h4>
+                    <p style="color: var(--text-secondary);">
+                        قم بحركات تمدد ديناميكية بطيئة وثابتة (بدون إجهاد) مثل: تمديد الرجلين، دوران الكتف، حركات الذراع، والتقدم مع اللمس من الأرض. لا تقف ساكناً، حافظ على الحركة.
+                    </p>
+                    
+                    <h4 style="color: var(--gold-light); margin-top: 1.5rem; margin-bottom: 1rem;">3️⃣ تسخين المجموعات العضلية المستهدفة (5 دقائق)</h4>
+                    <p style="color: var(--text-secondary);">
+                        قم بأداء نسخة خفيفة من التمارين التي ستقوم بها. مثلاً إذا كنت ستتدرب على Push Day، قم بعمل حركات دفع خفيفة بدون وزن أو بأوزان خفيفة جداً لتسخين عضلات الصدر والأكتاف والترايسبس.
+                    </p>
+                    
+                    <h4 style="color: var(--gold-light); margin-top: 1.5rem; margin-bottom: 1rem;">🎯 المدة الكلية للتسخين: 15-20 دقيقة</h4>
+                    <p style="color: var(--text-secondary);">
+                        تأكد من أن جسمك دافئ وعضلاتك جاهزة قبل البدء بالتمارين الثقيلة. التسخين الجيد يحسن الأداء ويقلل من خطر الإصابات بشكل كبير.
+                    </p>
+                </div>
+
+                <h2 class="section-title">نظام التمرين</h2>
+                <div class="ppl-grid">
+                    <div class="ppl-card" onclick="showDetail('push')">
+                        <div class="emoji">🔥</div>
+                        <h3>Push</h3>
+                        <p>يوم الدفع - استهدف الصدر والأكتاف والترايسبس</p>
+                        <button class="ppl-card-btn">اعرف المزيد</button>
+                    </div>
+
+                    <div class="ppl-card" onclick="showDetail('pull')">
+                        <div class="emoji">💪</div>
+                        <h3>Pull</h3>
+                        <p>يوم السحب - استهدف الظهر والبايسبس</p>
+                        <button class="ppl-card-btn">اعرف المزيد</button>
+                    </div>
+
+                    <div class="ppl-card" onclick="showDetail('legs')">
+                        <div class="emoji">🦵</div>
+                        <h3>Legs</h3>
+                        <p>يوم الأرجل - استهدف الفخذ والمؤخرة والسمانة</p>
+                        <button class="ppl-card-btn">اعرف المزيد</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Push Day Details -->
+        <section class="detail-page" id="pushDetail">
+            <div class="container">
+                <button class="back-btn" onclick="backToMain()">← العودة</button>
+                <div class="training-card">
+                    <h3>🔥 يوم الدفع (Push Day)</h3>
+                    <p>يوم الدفع يركز على جميع عضلات الجزء العلوي من الجسم التي تقوم بحركات الدفع. هذا اليوم مخصص لبناء القوة والكتلة العضلية في الصدر والأكتاف والترايسبس.</p>
+                    
+                    <h4>العضلات المستهدفة:</h4>
+                    <ul>
+                        <li><strong>الصدر (Chest)</strong> - العضلة الأساسية في حركات الدفع</li>
+                        <li><strong>الأكتاف (Shoulders)</strong> - عضلات الكتف الأمامية والجانبية</li>
+                        <li><strong>الترايسبس (Triceps)</strong> - العضلة الخلفية للذراع</li>
+                    </ul>
+
+                    <h4>برنامج التمارين والعددات:</h4>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr>
+                                <th>التمرين</th>
+                                <th>المجموعات</th>
+                                <th>العددات</th>
+                                <th>الراحة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bench Press (مسطح)</td>
+                                <td>4</td>
+                                <td>6-8 ثقيل</td>
+                                <td>2-3 دقائق</td>
+                            </tr>
+                            <tr>
+                                <td>Incline Dumbbell Press</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Chest Flyes</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Military Press</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Lateral Raises</td>
+                                <td>3</td>
+                                <td>12-15</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Triceps Extensions</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Rope Pushdowns</td>
+                                <td>3</td>
+                                <td>12-15</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="margin-top: 2rem;">نصائح مهمة:</h4>
+                    <ul>
+                        <li>ابدأ بتمارين الكمبوند الثقيلة للقوة</li>
+                        <li>ركز على التقدم المستمر في الأوزان</li>
+                        <li>احم كتفيك بتمارين الكتف الجانبية</li>
+                        <li>لا تهمل تمارين الترايسبس في نهاية التمرين</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pull Day Details -->
+        <section class="detail-page" id="pullDetail">
+            <div class="container">
+                <button class="back-btn" onclick="backToMain()">← العودة</button>
+                <div class="training-card">
+                    <h3>💪 يوم السحب (Pull Day)</h3>
+                    <p>يوم السحب يستهدف جميع عضلات الظهر والبايسبس. هذا اليوم ضروري لبناء ظهر قوي وعريض وتطوير عضلات الذراع الأمامية.</p>
+                    
+                    <h4>العضلات المستهدفة:</h4>
+                    <ul>
+                        <li><strong>عضلات الظهر (Back)</strong> - Lats والمعينية وعضلات الظهر السفلية</li>
+                        <li><strong>البايسبس (Biceps)</strong> - العضلة الأمامية للذراع</li>
+                        <li><strong>عضلات الكتف الخلفية (Rear Delts)</strong></li>
+                        <li><strong>عضلات الساعد (Forearms)</strong></li>
+                    </ul>
+
+                    <h4>برنامج التمارين والعددات:</h4>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr>
+                                <th>التمرين</th>
+                                <th>المجموعات</th>
+                                <th>العددات</th>
+                                <th>الراحة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Deadlift</td>
+                                <td>3</td>
+                                <td>3-5 ثقيل</td>
+                                <td>3 دقائق</td>
+                            </tr>
+                            <tr>
+                                <td>Barbell Row</td>
+                                <td>4</td>
+                                <td>6-8</td>
+                                <td>2 دقيقة</td>
+                            </tr>
+                            <tr>
+                                <td>Lat Pulldown</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Dumbbell Row</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Barbell Curl</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Dumbbell Curl</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Face Pulls</td>
+                                <td>3</td>
+                                <td>12-15</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="margin-top: 2rem;">نصائح مهمة:</h4>
+                    <ul>
+                        <li>الديدليفت تمرين الملك للظهر - احذر من الإصابات</li>
+                        <li>ركز على الشعور بعضلات الظهر وليس القوة فقط</li>
+                        <li>لا تهمل تمارين البايسبس والساعد</li>
+                        <li>ركز على تمارين الكتف الخلفية لتحقيق التوازن</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legs Day Details -->
+        <section class="detail-page" id="legsDetail">
+            <div class="container">
+                <button class="back-btn" onclick="backToMain()">← العودة</button>
+                <div class="training-card">
+                    <h3>🦵 يوم الأرجل (Legs Day)</h3>
+                    <p>يوم الأرجل هو أهم يوم في الأسبوع التدريبي. يستهدف أكبر مجموعات عضلية في الجسم ويحفز إفراز هرمونات النمو.</p>
+                    
+                    <h4>العضلات المستهدفة:</h4>
+                    <ul>
+                        <li><strong>عضلة الفخذ الأمامية (Quadriceps)</strong> - أكبر عضلة في الجسم</li>
+                        <li><strong>عضلة الفخذ الخلفية (Hamstrings)</strong> - المسؤولة عن ثني الركبة</li>
+                        <li><strong>عضلات المؤخرة (Glutes)</strong> - الألوية الكبرى والصغرى</li>
+                        <li><strong>عضلات السمانة (Calves)</strong></li>
+                    </ul>
+
+                    <h4>برنامج التمارين والعددات:</h4>
+                    <table class="exercise-table">
+                        <thead>
+                            <tr>
+                                <th>التمرين</th>
+                                <th>المجموعات</th>
+                                <th>العددات</th>
+                                <th>الراحة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Barbell Squats</td>
+                                <td>4</td>
+                                <td>6-8 ثقيل</td>
+                                <td>2-3 دقائق</td>
+                            </tr>
+                            <tr>
+                                <td>Leg Press</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>2 دقيقة</td>
+                            </tr>
+                            <tr>
+                                <td>Leg Extension</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Romanian Deadlift</td>
+                                <td>3</td>
+                                <td>8-10</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Leg Curl</td>
+                                <td>3</td>
+                                <td>10-12</td>
+                                <td>90 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Lunges</td>
+                                <td>3</td>
+                                <td>12 لكل رجل</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                            <tr>
+                                <td>Calf Raises</td>
+                                <td>4</td>
+                                <td>12-15</td>
+                                <td>60 ثانية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="margin-top: 2rem;">نصائح مهمة:</h4>
+                    <ul>
+                        <li>السكوات ملك التمارين - لا تهملها أبداً</li>
+                        <li>ركز على الشكل الصحيح أكثر من الوزن</li>
+                        <li>قم بتمارين Hamstrings والـ Glutes لتحقيق التوازن</li>
+                        <li>استرح جيداً بعد يوم الأرجل - إنه متعب جداً!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Videos Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2 class="section-title">الفيديوهات التعليمية</h2>
+            <div id="videoGrid" class="video-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <span class="footer-brand">Disha_fit</span>
+                <div class="footer-divider"></div>
+                <p>&copy; 2024 جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    // استبدل السكريبت في نهاية index.html بهذا
+
+<script>
+   const API_URL = '/backend.js';
+    function showDetail(type) {
+        document.getElementById('mainPage').style.display = 'none';
+        
+        if (type === 'push') {
+            document.getElementById('pushDetail').classList.add('active');
+            document.getElementById('pullDetail').classList.remove('active');
+            document.getElementById('legsDetail').classList.remove('active');
+        } else if (type === 'pull') {
+            document.getElementById('pullDetail').classList.add('active');
+            document.getElementById('pushDetail').classList.remove('active');
+            document.getElementById('legsDetail').classList.remove('active');
+        } else if (type === 'legs') {
+            document.getElementById('legsDetail').classList.add('active');
+            document.getElementById('pushDetail').classList.remove('active');
+            document.getElementById('pullDetail').classList.remove('active');
+        }
+        
+        window.scrollTo(0, 0);
+    }
+
+    function backToMain() {
+        document.getElementById('mainPage').style.display = 'block';
+        document.getElementById('pushDetail').classList.remove('active');
+        document.getElementById('pullDetail').classList.remove('active');
+        document.getElementById('legsDetail').classList.remove('active');
+        window.scrollTo(0, 0);
+    }
+
+    async function displayVideos() {
+        try {
+            const response = await fetch(API_URL);
+            
+            if (!response.ok) {
+                throw new Error('خطأ في تحميل الفيديوهات');
+            }
+            
+            const videos = await response.json();
+            const videoGrid = document.getElementById('videoGrid');
+            
+            if (!videos || videos.length === 0) {
+                videoGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📹</div>
+                        <h3 style="color: var(--gold); margin-bottom: 1rem;">لا توجد فيديوهات متاحة</h3>
+                        <p>قم بإضافة فيديوهات من صفحة الإدارة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            videoGrid.innerHTML = videos.map(video => `
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/${video.video_id}?rel=0" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                    <div class="video-item-title">${video.title}</div>
+                </div>
+            `).join('');
+        } catch (error) {
+            console.error('خطأ:', error);
+            document.getElementById('videoGrid').innerHTML = `
+                <div class="empty-state">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">⚠️</div>
+                    <h3 style="color: #ffc107; margin-bottom: 1rem;">خطأ في تحميل الفيديوهات</h3>
+                    <p>تأكد من تشغيل الخادم</p>
+                </div>
+            `;
+        }
+    }
+
+    displayVideos();
+    setInterval(displayVideos, 3000);
+    
+    window.showDetail = showDetail;
+    window.backToMain = backToMain;
+</script>
+</body>
+</html>
